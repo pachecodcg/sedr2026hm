@@ -134,7 +134,7 @@
   .p-row:active { background:#eef2f6; }
   .p-num {
     font-family:'Montserrat',sans-serif; font-size:12px; font-weight:700;
-    color:#A5ACAF; width:22px; text-align:center; flex-shrink:0; margin-right:12px;
+    color:#A5ACAF; min-width:28px; text-align:center; flex-shrink:0; margin-right:12px;
   }
   .p-name { font-size:15px; font-weight:600; color:#1a2a36; }
   .p-avg { font-size:12px; color:#7a8184; margin-top:2px; }
@@ -303,6 +303,9 @@ var VID={
   "Thakkar, Tanya":"https://augustauniversity.box.com/s/xcb1nghnfuri3w6t53x3wvau4x2igubw"
 };
 
+// Poster numbers
+var PN={"Andijani, Anas":40,"Bhandari, Bidhan":48,"Bhat, Keshav":50,"Patel, Vineet":59,"Shiver, Lauren":57,"Thakkar, Tanya":52};
+
 // ═══════════════════════════════════════════════════════════════════════
 // DAY-OF RUBRIC (identical to main tool)
 // ═══════════════════════════════════════════════════════════════════════
@@ -322,7 +325,7 @@ var BND=[
 // ═══════════════════════════════════════════════════════════════════════
 // STATE + STORAGE
 // ═══════════════════════════════════════════════════════════════════════
-var S={v:"login",j:"",tab:"video",sp:null,fs:[],fb:[],ff:"",fe:"",ac:null};
+var S={v:"login",j:"",tab:"dayof",sp:null,fs:[],fb:[],ff:"",fe:"",ac:null};
 var SK="sedr2026_hm_scores";
 var WK="sedr2026_hm_watched";
 function ld(){try{return JSON.parse(localStorage.getItem(SK)||"{}")}catch(e){return{}}}
@@ -366,8 +369,8 @@ function rL(){
     '<div style="text-align:center;padding:8px 16px 24px;font-size:9px;color:#c8cccf;letter-spacing:0.02em">Office of Digital Technologies</div>';
   $("js").addEventListener("change",function(){$("lb").disabled=!this.value})
 }
-function dL(){var v=$("js").value;if(!v)return;S.j=v;S.tab="video";S.v="dash";R()}
-function showLogin(){S={v:"login",j:"",tab:"video",sp:null,fs:[],fb:[],ff:"",fe:"",ac:null};R()}
+function dL(){var v=$("js").value;if(!v)return;S.j=v;S.tab="dayof";S.v="dash";R()}
+function showLogin(){S={v:"login",j:"",tab:"dayof",sp:null,fs:[],fb:[],ff:"",fe:"",ac:null};R()}
 function sAL(){S.v="al";R()}
 function rAL(){
   ap().innerHTML='<div class="card" style="margin-top:40px;text-align:center"><div class="title">Admin Access</div><input type="password" class="pwd" id="aci" placeholder="Code"><div id="ae" class="err hidden" style="margin-top:10px"></div><button class="btn-primary" onclick="dAL()">Access Dashboard</button><button class="btn-outline" style="margin-top:10px" onclick="showLogin()">Back</button></div>';
@@ -405,13 +408,14 @@ function rD(){
   } else if(lk){
     rows='<div class="card" style="text-align:center;padding:34px 20px">'+I.lockLg+
       '<div style="font-family:Montserrat,sans-serif;font-size:17px;font-weight:700;color:#003359;margin-top:18px;margin-bottom:8px">Day-of Rubric Locked</div>'+
-      '<div style="font-size:14px;color:#5c6a72;line-height:1.5;margin-bottom:12px">This rubric will become available on<br><strong style="color:#003359">April 17, 2026 at 11:00 AM EST</strong></div>'+
+      '<div style="font-size:14px;color:#5c6a72;line-height:1.5;margin-bottom:12px">This rubric will become available on<br><strong style="color:#003359">April 17, 2026 at 11:00 AM EDT</strong></div>'+
       '<div style="font-size:13px;color:#A5ACAF;font-weight:600">'+(cd()||"")+'</div></div>';
   } else {
     rows+='<div class="instr"><strong>Instructions:</strong> Visit each poster. After your conversation with the presenter, tap their name below to score.</div>';
     for(var i=0;i<ps2.length;i++){
       var p=ps2[i],d=gt(S.j,p),a=d?av(d.scores).toFixed(2):null,bc=d?sc(parseFloat(a)):"#e4e6e7";
-      rows+='<div class="p-row" style="border-left-color:'+bc+'" onclick="oS(\''+e(p)+"')\">"+'<div class="p-num">'+(i+1)+'</div>'+
+      var pnum=PN[p]?"#"+PN[p]:(i+1);
+      rows+='<div class="p-row" style="border-left-color:'+bc+'" onclick="oS(\''+e(p)+"')\">"+'<div class="p-num">'+pnum+'</div>'+
         '<div style="flex:1;min-width:0"><div class="p-name">'+e(p)+'</div>'+(d?'<div class="p-avg">'+a+' | '+sl(parseFloat(a))+'</div>':'')+'</div>'+
         '<span class="badge '+(d?"badge-done":"badge-wait")+'">'+(d?I.chk+' Done':'Pending')+'</span></div>';
     }
